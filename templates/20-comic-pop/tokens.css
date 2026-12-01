@@ -55,50 +55,50 @@ p{font-size:30px;line-height:1.4;font-weight:600}
 /* cover */
 .p-cover-bt{background:var(--bg)}
 .p-cover-bt .ring,.p-cover-bt .cover-line{display:none}
-.p-cover-bt .inner{align-items:center;text-align:center;justify-content:center;padding:180px 82px 0}
-.p-cover-bt .kicker{align-self:center;margin-bottom:36px}
-.p-cover-bt h1{font-size:196px;line-height:.86;letter-spacing:3px;margin:0}
-.p-cover-bt .desc{width:auto;max-width:640px;margin:44px auto 0;font-size:34px;font-weight:700;color:var(--text)}
-.p-cover-bt .burst{position:absolute;right:36px;top:76px;width:420px;height:420px;display:flex;align-items:center;justify-content:center;transform:rotate(10deg);
+.p-cover-bt .inner{align-items:center;text-align:center;justify-content:center;padding:150px 82px 40px}
+.p-cover-bt .kicker{align-self:center;margin-bottom:32px}
+.p-cover-bt h1{font-size:192px;line-height:.88;letter-spacing:3px;margin:0}
+.p-cover-bt .desc{width:auto;max-width:640px;margin:40px auto 0;font-size:34px;font-weight:700;color:var(--text)}
+.p-cover-bt .burst{position:absolute;right:42px;top:84px;width:360px;height:360px;display:flex;align-items:center;justify-content:center;transform:rotate(10deg);
   filter:drop-shadow(10px 10px 0 var(--ink))}
 .p-cover-bt .burst::before{content:"";position:absolute;inset:0;background:var(--ink);clip-path:var(--burst)}
 .p-cover-bt .burst::after{content:"";position:absolute;inset:14px;background:var(--pop);clip-path:var(--burst)}
-.p-cover-bt .burst span{position:relative;z-index:1;font-family:var(--font-display);font-size:126px;letter-spacing:3px;color:#fff;
+.p-cover-bt .burst span{position:relative;z-index:1;font-family:var(--font-display);font-size:112px;letter-spacing:3px;color:#fff;
   -webkit-text-stroke:4px var(--ink);paint-order:stroke fill;text-shadow:6px 6px 0 var(--ink)}
 
 /* inked panel, shared */
 .p-cards .card,.p-mythfact .myth,.p-quote .quote,.p-concept .concept-body{background:#fff;color:var(--ink);border:5px solid var(--ink);box-shadow:12px 12px 0 var(--ink)}
 
 /* myth-fact */
-.p-mythfact .myth-grid{margin-top:64px;border:0;overflow:visible;gap:34px;border-radius:0;padding:10px 26px 26px 12px}
-.p-mythfact .myth{min-height:500px;padding:36px 34px;display:flex;flex-direction:column}
+.p-mythfact .myth-grid{margin-top:48px;border:0;overflow:visible;gap:32px;border-radius:0;padding:10px 26px 26px 12px}
+.p-mythfact .myth{min-height:0;padding:38px 34px 44px;display:flex;flex-direction:column}
 .p-mythfact .myth:first-child{background:#fff;transform:rotate(-1.5deg)}
 .p-mythfact .myth:last-child{background:var(--pop);transform:rotate(1.5deg)}
 .p-mythfact .myth-label{align-self:flex-start;font-family:var(--font-display);font-size:44px;font-weight:400;letter-spacing:2px;color:var(--ink) !important;
   background:#fff;border:4px solid var(--ink);padding:4px 18px}
-.p-mythfact .myth h3{margin-top:auto;font-size:56px;color:var(--ink)}
+.p-mythfact .myth h3{margin-top:42px;font-size:56px;color:var(--ink)}
 .p-mythfact .myth p{font-size:28px;margin-top:16px;color:var(--ink)}
 .p-mythfact .myth:last-child h3,.p-mythfact .myth:last-child p{color:var(--pop-ink)}
 
 /* big-number on a burst */
-.p-bignumber .giant{position:relative;align-self:flex-start;z-index:0;width:560px;height:560px;margin:30px 0 0 -30px;display:flex;align-items:center;justify-content:center;
-  font-size:330px;font-weight:400;letter-spacing:4px;line-height:1;color:#fff;-webkit-text-stroke:6px var(--ink);paint-order:stroke fill;
+.p-bignumber .giant{position:relative;align-self:flex-start;z-index:0;width:500px;height:500px;margin:20px 0 0 -16px;display:flex;align-items:center;justify-content:center;
+  font-size:300px;font-weight:400;letter-spacing:4px;line-height:1;color:#fff;-webkit-text-stroke:6px var(--ink);paint-order:stroke fill;
   filter:drop-shadow(10px 10px 0 var(--ink))}
 .p-bignumber .giant::before{content:"";position:absolute;inset:0;z-index:-2;background:var(--ink);clip-path:var(--burst)}
 .p-bignumber .giant::after{content:"";position:absolute;inset:14px;z-index:-1;background:var(--pop);clip-path:var(--burst)}
-.p-bignumber h2{margin-top:30px}
+.p-bignumber h2{margin-top:24px}
 
 /* two-cards */
-.p-cards .two-column{margin-top:64px;gap:34px;padding:10px 26px 26px 12px}
-.p-cards .card{padding:34px;min-height:470px}
+.p-cards .two-column{margin-top:48px;gap:32px;padding:10px 26px 26px 12px}
+.p-cards .card{padding:38px 34px 44px;min-height:0}
 .p-cards .card:first-child{transform:rotate(-1.5deg)}
 .p-cards .card:last-child{transform:rotate(1.5deg)}
 .p-cards .card .index{align-self:flex-start;background:var(--ink);color:#fff;padding:8px 16px;font-size:20px}
-.p-cards .card h3{color:var(--ink);font-size:56px}
-.p-cards .card p{color:var(--ink);font-size:28px}
+.p-cards .card h3{color:var(--ink);font-size:54px;margin-top:42px;padding-top:0}
+.p-cards .card p{color:var(--ink);font-size:28px;margin-top:16px}
 
 /* process */
-.p-process .process{margin-top:56px}
+.p-process .process{margin-top:48px}
 .p-process .process-item{grid-template-columns:92px 1fr auto;gap:28px;padding:28px 0;border-bottom:5px solid var(--ink)}
 .p-process .process-item:first-child{border-top:5px solid var(--ink)}
 .p-process .process-no{width:92px;height:92px;border-radius:50%;background:var(--ink);color:var(--bg);display:flex;align-items:center;justify-content:center;
@@ -109,11 +109,11 @@ p{font-size:30px;line-height:1.4;font-weight:600}
 
 /* quote: speech bubble */
 .p-quote .quote-mark{display:none}
-.p-quote .quote{position:relative;margin-top:56px;padding:56px 50px 60px;border-radius:60px;font-size:112px;line-height:.96;letter-spacing:2px;max-width:none}
+.p-quote .quote{position:relative;margin-top:44px;padding:54px 52px 58px;border-radius:56px;font-size:104px;line-height:1.0;letter-spacing:2px;max-width:none}
 .p-quote .quote::after{content:"";position:absolute;left:110px;bottom:-78px;width:110px;height:82px;background:#fff;
   clip-path:polygon(0 0,100% 0,18% 100%);filter:drop-shadow(0 0 0 var(--ink))}
 .p-quote .quote::before{content:"";position:absolute;left:98px;bottom:-98px;width:134px;height:100px;background:var(--ink);clip-path:polygon(0 0,100% 0,14% 100%)}
-.p-quote .quote-source{margin:120px 0 0 60px;font-weight:800;color:var(--text)}
+.p-quote .quote-source{margin:108px 0 0 60px;font-weight:800;color:var(--text)}
 
 /* statement */
 .p-statement .rule{display:none}
