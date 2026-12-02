@@ -62,6 +62,11 @@ Fresh and natural. Sage and leaf green, soft rounded type. Good for health, natu
 
 <img src="assets/templates/06-fresh-garden.jpg" width="860" alt="Template 06 · Fresh Garden: eight sample slides">
 
+### 06A · Fresh Garden (Paragraph)
+Fresh and natural, paragraph edition. Same sage and leaf green palette with clean, unnumbered editorial paragraphs. Good for stories, essays, reflective tips.
+
+<img src="assets/templates/06A-fresh-garden.jpg" width="860" alt="Template 06A · Fresh Garden (Paragraph): eight sample slides">
+
 ### 07 · Paper Stack
 Teal and peach. A big left-aligned headline over a stack of paper sheets, graph-paper body slides, highlighter underlines on the key words and a segmented progress bar. Comes in three palettes: the default teal, `skin-sand` (warm sand and espresso) and `skin-slate` (cool slate and sky). Good for tutorials, tools, education.
 

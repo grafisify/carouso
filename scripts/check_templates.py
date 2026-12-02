@@ -61,7 +61,7 @@ def check(tdir: Path, fonts_declared: set) -> list:
 
     if t["id"] != tdir.name:
         errs.append(f"id {t['id']!r} does not match folder")
-    if not tdir.name.startswith(f"{t['number']:02d}-"):
+    if not re.match(rf"^{t['number']:02d}[A-Za-z]?-", tdir.name):
         errs.append(f"number {t['number']} does not match folder")
     for f in t["fonts"]:
         if f not in fonts_declared:
