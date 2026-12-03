@@ -20,7 +20,7 @@ Pick a ready-made template or lock your own design system. Real images only. No 
 | **Or your own look** | Want a custom brand instead? A 7-question dialog (or a reference screenshot) locks your own design system. |
 | **Real images only** | Images come from user uploads or URLs and every one passes visual verification. Four photo layouts ship with the skill. Generative AI imagery is banned, no exceptions. |
 | **Built for phones** | Body copy is 28 to 32px, nothing is under 20px, and text keeps WCAG AA contrast (4.5:1) in both modes. |
-| **Quality gates** | The render fails on wrong slide count, overflowing content, wrong dimensions, text under 20px, a missing font, a broken image, or text cut off by the slide edge. Defects never ship silently. |
+| **Quality gates** | The render fails on wrong slide count, overflowing content, wrong dimensions, text under 20px, a missing font, a broken image, or text cut off by the slide edge. Design gates also check contrast (4.5:1), safe zones, overlapping elements, headline hierarchy, copy rules, photo resolution and scrims, color balance and the two-font limit. Defects never ship silently. |
 
 ## Pick a template
 

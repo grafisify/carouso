@@ -13,6 +13,7 @@
   },
   "brand_placeholder": "Your Brand",
   "handle_placeholder": "@yourhandle",
+  "body_max_words": 70,
   "modes_alternate": true,
   "sequence": [
     {
