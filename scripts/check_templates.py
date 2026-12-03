@@ -20,6 +20,9 @@ For each carousels/<slug>/index.html it verifies:
     logged in provenance.log
   - once rendered, exactly one slide_NN.jpg per slide
 
+For each examples/photo-layouts/*.html (the photo layout demo) it verifies the
+template link and that every image is a local file that exists.
+
 Exit 1 on any problem. Pass --render-cmd to print the matching render commands
 (one per line) for CI, carousels included, so they go through the same
 render and design gates as the templates.
@@ -123,9 +126,9 @@ IMG_SRC = re.compile(r'<img\b[^>]*\bsrc="([^"]+)"', re.I)
 FONT_VAR = re.compile(r'--font-(?:display|body):\s*"([^"]+)"')
 
 
-def carousel_source(cdir: Path):
-    """Return (template dict or None, fonts list) for a carousel."""
-    html = (cdir / "index.html").read_text()
+def carousel_source(cdir: Path, page: str = "index.html"):
+    """Return (template dict or None, fonts list) for a carousel (or another page in cdir)."""
+    html = (cdir / page).read_text()
     t, fonts = None, []
     for href in LINK_HREF.findall(html):
         if href.startswith(("http:", "https:", "//")):
@@ -199,6 +202,28 @@ def check_carousel(cdir: Path) -> list:
     return errs
 
 
+def example_pages() -> list:
+    """Demo pages in examples/photo-layouts/ (source of assets/photo-layouts.jpg)."""
+    base = ROOT / "examples" / "photo-layouts"
+    return sorted(base.glob("*.html")) if base.is_dir() else []
+
+
+def check_example(page: Path) -> list:
+    errs = []
+    t, _ = carousel_source(page.parent, page.name)
+    if not t:
+        errs.append("no link to a templates/NN-slug/tokens.css")
+    html = re.sub(r"<!--.*?-->", "", page.read_text(), flags=re.S)
+    if not slide_sections(html):
+        errs.append("no slides")
+    for src in IMG_SRC.findall(html):
+        if src.startswith(("http:", "https:", "//", "data:")):
+            errs.append(f"hotlinked image {src}")
+        elif not (page.parent / src).resolve().exists():
+            errs.append(f"missing image {src}")
+    return errs
+
+
 def carousel_dirs() -> list:
     base = ROOT / "carousels"
     return sorted(p for p in base.iterdir() if p.is_dir()) if base.is_dir() else []
@@ -220,6 +245,13 @@ def main() -> int:
                   f'--out out/{d.name} --width {t["size"]["width"]} --height {t["size"]["height"]} '
                   f'--slides {len(t["sequence"])} --check-fonts "{",".join(t["fonts"])}"'
                   + (f' --body-max-words {t["body_max_words"]}' if "body_max_words" in t else ""))
+        for page in example_pages():
+            t, fonts = carousel_source(page.parent, page.name)
+            n = len(slide_sections(page.read_text()))
+            rel = page.relative_to(ROOT).as_posix()
+            print(f'python3 scripts/render_carousel.py --html {rel} '
+                  f'--out out/examples/{page.stem} --width 1080 --height 1440 '
+                  f'--slides {n} --check-fonts "{",".join(fonts)}"')
         for c in carousel_dirs():
             if not (c / "index.html").exists():
                 continue
@@ -241,6 +273,13 @@ def main() -> int:
         if not errs:
             for w in warnings(d):
                 print(f"  warning: {w}")
+        failed |= bool(errs)
+    for page in example_pages():
+        errs = check_example(page)
+        rel = page.relative_to(ROOT).as_posix()
+        print(f"{rel}: {'OK' if not errs else 'FAILED'}")
+        for e in errs:
+            print(f"  {e}")
         failed |= bool(errs)
     for c in carousel_dirs():
         errs = check_carousel(c)

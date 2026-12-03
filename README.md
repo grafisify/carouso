@@ -298,18 +298,23 @@ Twenty structural patterns in `design-system/`, all token-driven. Each slide can
 
 ## Adding photos
 
-Any body slide can take a photo. Give the agent the file (or a URL) and say which slide it belongs on. Each image is checked before use: it must match the slide topic, carry no watermark or foreign logo, and be sharp enough (shortest side 900px or more for large use). Four layouts, all skinned by the template tokens:
+Any body slide can take a photo. Give the agent the file (or a URL) and say which slide it belongs on. Each image is checked before use: it must match the slide topic, carry no watermark or foreign logo, and be sharp enough (shortest side 900px or more for large use). Every layout is skinned by the template tokens, so a carousel can give each slide one photo in a different arrangement:
 
 | Layout | What it looks like | Use for |
 |---|---|---|
+| Photo on top (`photo-top`) | Photo edge to edge on top with rounded bottom corners, copy below. The topbar sits on the photo. | Hero-style slides. Pick a photo with a calm top edge |
+| Photo at the foot (`photo-bottom`) | Copy on top, photo edge to edge at the bottom with rounded top corners. | Statements that lead into a scene |
+| Photo left (`photo-left`) | Photo fills the left column top to bottom, copy in the right column. | Portrait photos, places, people, objects |
+| Photo right (`photo-right`) | The mirror: copy left, photo fills the right column. | Quotes and short lines next to a portrait photo |
+| Full-bleed photo (`photo-full`) | Photo fills the whole slide, white copy at the foot on a dark scrim. | Mood slides and big moments. Use on a dark slide |
+| Photo with card (`photo-card`) | Photo fills the whole slide, copy sits in a solid rounded card at the foot. | Busy photos that still need readable copy |
 | One framed photo (`photo`) | 16:10 frame under the copy. `wide` (5:2) and `band` (3:1) for dense slides. | Most body slides |
 | Two photos (`photos`) | Two square frames side by side, same gutter as `two-cards`. `short` (4:3) for dense slides. | Before and after, two examples |
-| Full-bleed top (`photo-top`) | One photo edge to edge on top with rounded bottom corners. The topbar sits on it, the copy starts below. | Hero-style slides. Pick a photo with a calm top edge |
 | Photo slide (`image-hero`, `cover-split`) | The photo is the slide. | Strong covers and showpiece images |
 
-<img src="assets/photo-layouts.jpg" width="860" alt="Photo layouts: one framed photo, two photos, full-bleed top photo, and a 3:1 band photo, each in a different template">
+<img src="assets/photo-layouts.jpg" width="860" alt="Photo layouts: photo on top, photo at the foot, photo left, photo right, full-bleed photo, photo with card, framed photo and a 3:1 band photo, each with one photo">
 
-*Left to right: `photo` in Warm Elegant, `photos` in Fresh Garden, `photo-top` in Dark Premium, and `photo band` in Bold Contrast. Sample photos are from the Kodak Lossless True Color Image Suite, released by Kodak for unrestricted use.*
+*Top row: `photo-top` in Warm Elegant, `photo-bottom` in Fresh Garden, `photo-left` in Dark Premium, `photo-right` in Clean Minimal. Bottom row: `photo-full` in Bold Contrast, `photo-card` in Morning Cup, `photo` in Warm Elegant, `photo band` in Bold Contrast. The source of this sheet is `examples/photo-layouts/`, and CI renders it through the design gates. Sample photos are from the Kodak Lossless True Color Image Suite, released by Kodak for unrestricted use.*
 
 Every frame takes an optional caption on a scrim and a crop point (`--focus`). Details and markup are in `design-system/PATTERNS.md`.
 
@@ -352,14 +357,15 @@ carouso/
 │   └── COPY.md               ← copy guide: hooks, sentence formulas per slide, tone, Indonesian rules
 ├── fonts/                    ← bundled fonts (SIL OFL) + fonts.css
 ├── assets/
-│   ├── photo-layouts.jpg     ← the four photo layouts in four templates
+│   ├── photo-layouts.jpg     ← the photo layouts, one photo per slide, in six templates
 │   └── templates/            ← the thirty-six template previews
 ├── scripts/
 │   ├── render_carousel.py    ← Playwright render with quality gates
 │   ├── check_templates.py    ← consistency check for every template (runs in CI)
 │   └── build_preview.py      ← compose rendered slides into a README preview sheet
 └── examples/
-    └── brief-example.md      ← a complete brief and how the skill handles it
+    ├── brief-example.md      ← a complete brief and how the skill handles it
+    └── photo-layouts/        ← source of assets/photo-layouts.jpg (rendered in CI)
 ```
 
 Output goes to `carousels/<name>/` (git-ignored).

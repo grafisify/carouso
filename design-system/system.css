@@ -191,6 +191,67 @@ p{color:var(--muted);font-size:32px;line-height:1.45;margin-top:26px;max-width:8
 .photo-top .topbar .b{color:#fff}
 .photo-top .content{justify-content:flex-start;padding-top:calc(var(--bleed-h,600px) - 138px + 64px)}
 
+/* ---------- one-photo slide layouts ----------
+   Same markup as photo-top: one <figure class="photo-bleed"><img ...></figure> as the
+   first child of the <section>, plus one layout class on the <section>:
+     photo-bottom  copy on top, photo edge to edge at the foot (--bleed-h, default 620px)
+     photo-left    photo fills the left column top to bottom, copy in the right column (--split, default 46%)
+     photo-right   the mirror: copy left, photo right
+     photo-full    photo fills the slide, copy sits at the foot on a dark scrim, text turns white.
+                   Use it on a mode-dark slide so the accent is the template's dark-mode accent.
+     photo-card    photo fills the slide, copy sits in a solid card at the foot
+   --focus sets the crop point on every layout. */
+.photo-bottom .photo-bleed,.photo-left .photo-bleed,.photo-right .photo-bleed,
+.photo-full .photo-bleed,.photo-card .photo-bleed{position:absolute;z-index:1;overflow:hidden;margin:0;background:var(--bg2)}
+:is(.photo-bottom,.photo-left,.photo-right,.photo-full,.photo-card) .photo-bleed img{position:absolute;inset:0;width:100%;height:100%;
+  object-fit:cover;object-position:var(--focus,50% 50%);display:block}
+:is(.photo-bottom,.photo-left,.photo-right,.photo-full,.photo-card) .photo-bleed figcaption{position:absolute;z-index:2;color:#fff;
+  font-size:22px;font-weight:600;text-shadow:0 2px 8px rgba(0,0,0,.6)}
+
+/* photo-bottom */
+.photo-bottom .photo-bleed{left:0;right:0;bottom:0;height:var(--bleed-h,620px);
+  border-radius:calc(var(--radius)*1.6) calc(var(--radius)*1.6) 0 0}
+.photo-bottom .photo-bleed::after{content:"";position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(0deg,rgba(0,0,0,.82),rgba(0,0,0,.72) 12%,rgba(0,0,0,.3) 22%,transparent 34%)}
+.photo-bottom .photo-bleed figcaption{left:82px;right:82px;top:28px}
+.photo-bottom .photo-bleed:has(figcaption)::before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;
+  background:linear-gradient(180deg,rgba(0,0,0,.55),transparent 30%)}
+.photo-bottom .content{justify-content:center;padding-bottom:calc(var(--bleed-h,620px) - 78px + 56px)}
+.photo-bottom .footer{color:#fff;text-shadow:0 1px 8px rgba(0,0,0,.6)}
+
+/* photo-left / photo-right */
+.photo-left .photo-bleed,.photo-right .photo-bleed{top:0;bottom:0;width:var(--split,46%)}
+.photo-left .photo-bleed{left:0;border-radius:0 calc(var(--radius)*1.6) calc(var(--radius)*1.6) 0}
+.photo-right .photo-bleed{right:0;border-radius:calc(var(--radius)*1.6) 0 0 calc(var(--radius)*1.6)}
+:is(.photo-left,.photo-right) .photo-bleed figcaption{left:40px;right:40px;bottom:34px}
+:is(.photo-left,.photo-right) .photo-bleed:has(figcaption)::before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;
+  background:linear-gradient(0deg,rgba(0,0,0,.6),transparent 26%)}
+.photo-left .inner{left:calc(var(--split,46%) + 56px)}
+.photo-right .inner{right:calc(var(--split,46%) + 56px)}
+.photo-left .footer{left:calc(var(--split,46%) + 56px)}
+.photo-right .footer{right:calc(var(--split,46%) + 56px)}
+.slide:is(.photo-left,.photo-right) h1{font-size:68px;letter-spacing:-2.5px}
+.slide:is(.photo-left,.photo-right) h2{font-size:64px;letter-spacing:-2px;line-height:1.04}
+.slide:is(.photo-left,.photo-right) h3{font-size:34px}
+.slide:is(.photo-left,.photo-right) p{font-size:28px}
+
+/* photo-full / photo-card: the photo is the background */
+.photo-full .photo-bleed,.photo-card .photo-bleed{inset:0}
+.photo-full .photo-bleed::after,.photo-card .photo-bleed::after{content:"";position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(180deg,rgba(0,0,0,.78),rgba(0,0,0,.66) 9%,rgba(0,0,0,.3) 15%,transparent 24%,transparent 78%,rgba(0,0,0,.5) 88%,rgba(0,0,0,.8) 95%,rgba(0,0,0,.84))}
+.photo-full .photo-bleed::after{
+  background:linear-gradient(180deg,rgba(0,0,0,.78),rgba(0,0,0,.66) 9%,rgba(0,0,0,.3) 15%,transparent 24%,transparent 34%,rgba(0,0,0,.6) 52%,rgba(0,0,0,.86) 68%,rgba(0,0,0,.9))}
+:is(.photo-full,.photo-card) .photo-bleed figcaption{left:82px;right:82px;top:160px;text-align:right}
+:is(.photo-full,.photo-card) .topbar,:is(.photo-full,.photo-card) .footer{color:#fff;text-shadow:0 1px 8px rgba(0,0,0,.6)}
+:is(.photo-full,.photo-card) .topbar{border-bottom-color:transparent}
+:is(.photo-full,.photo-card) .topbar .b{color:#fff}
+section.slide.photo-full{--text:#fff;--muted:rgba(255,255,255,.86);--soft:rgba(255,255,255,.78);
+  --line:rgba(255,255,255,.28);--line2:rgba(255,255,255,.16)}
+.photo-full .content{justify-content:flex-end;padding-bottom:24px}
+.photo-card .content{flex:none;margin-top:auto;justify-content:flex-start;background:var(--bg);
+  border-radius:calc(var(--radius)*1.6);padding:52px 56px 56px;box-shadow:0 24px 60px rgba(0,0,0,.28)}
+.photo-card .content > :first-child{margin-top:0}
+
 /* ---------- shared pieces: object slot, arrow button, CTA pill ----------
    .object holds a hero image. Templates draw a default illustration through
    background-image (tokens.css). Put <img src="images/x.png" alt=""> inside to
