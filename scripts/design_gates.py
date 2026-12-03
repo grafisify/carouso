@@ -23,7 +23,9 @@ Per slide:
   copy       headline under 8 words, body copy under 25 words (a template
              built on paragraphs may raise it with "body_max_words" in its
              template.json, passed as --body-max-words), no em dash,
-             none of the banned AI-slop phrases.
+             none of the banned AI-slop phrases or Indonesian clichés
+             (BANNED_ID), no "not just X, but Y" or "bukan hanya X,
+             tetapi juga Y".
   photo      a raster photo shown large (540px+ on a side) has a shortest
              natural side of 900px or more, and text over a photo sits on a
              calm scrim (low luminance spread behind the text).
@@ -60,6 +62,17 @@ BANNED = [
     "seamless", "revolutionize", "supercharge",
 ]
 NOT_JUST = re.compile(r"\bnot (just|only|merely) [^.?!]{1,60}?,? but\b", re.I)
+# Indonesian template-copy clichés (see design-system/COPY.md, "Local clichés").
+BANNED_ID = [
+    "yuk", "simak", "tahukah kamu", "tahukah anda", "perlu diketahui", "mari kita",
+    "wajib tahu", "wajib banget", "dijamin", "kunci sukses", "rahasia sukses",
+    "ini rahasianya", "rahasia di balik", "di era digital", "di era modern",
+    "di zaman sekarang", "di zaman serba", "tidak dapat dipungkiri",
+    "tak dapat dipungkiri", "tidak bisa dipungkiri",
+]
+BUKAN_HANYA = re.compile(
+    r"\b(bukan|tidak|tak|nggak|gak) (hanya|cuma|sekadar|saja) [^.?!]{1,60}?,? "
+    r"(tetapi|tapi|namun|melainkan)( juga)?\b", re.I)
 
 # Hides glyphs while keeping every box, background and decor, so the screenshot
 # shows exactly what sits behind the text.
@@ -411,11 +424,13 @@ def check_slide(d, shot_png, body_max=BODY_MAX_WORDS):
         frag = next(t["text"] for t in texts if "—" in t["text"])
         out.append(("copy", f'em dash in "{frag[:40]}"'))
     low = all_text.lower()
-    for w in BANNED:
+    for w in BANNED + BANNED_ID:
         if re.search(r"(?<![\w-])" + re.escape(w) + r"(?![\w-])", low):
             out.append(("copy", f'banned phrase "{w}"'))
     if NOT_JUST.search(all_text):
         out.append(("copy", 'uses a "not just X, but Y" construction'))
+    if BUKAN_HANYA.search(all_text):
+        out.append(("copy", 'uses a "bukan hanya X, tetapi juga Y" construction'))
 
     # photo resolution
     for ph in photos:

@@ -322,7 +322,7 @@ Every slide is held to the same bar:
 - **Typography.** Two font families maximum. Every font must load, or the render fails. Body copy is 28 to 32px and nothing is smaller than 20px, so it stays readable on a phone.
 - **Contrast.** Body, muted, footer, and accent text hold at least 4.5:1 against their background in both modes (WCAG AA).
 - **Color.** 60 percent base, 30 percent secondary, 10 percent accent.
-- **Copy.** Short declarative sentences. Concrete nouns and strong verbs. No AI tells: no em dashes, no "delve", no "unlock", no filler openers.
+- **Copy.** Short declarative sentences. Concrete nouns and strong verbs. No AI tells: no em dashes, no "delve", no "unlock", no filler openers, and no Indonesian clichés like "yuk simak" or "wajib tahu". Sentence formulas for hooks, each slide role and the CTA, plus tone and Indonesian rules, are in `design-system/COPY.md`.
 - **Consistency.** Tokens never change across slides. Patterns vary. That is the whole trick.
 - **Two modes.** Every template and system ships a light and a dark token set. Slides alternate modes. Templates fix the order, custom systems open each carousel with the opposite mode of the last one.
 
@@ -348,7 +348,8 @@ carouso/
 ├── design-system/
 │   ├── system.css            ← structure + all 20 pattern styles (shared by every template)
 │   ├── patterns.html         ← the first 12 patterns as full slides (07 to 14 demo the newer eight)
-│   └── PATTERNS.md           ← catalog: what each pattern is for
+│   ├── PATTERNS.md           ← catalog: what each pattern is for
+│   └── COPY.md               ← copy guide: hooks, sentence formulas per slide, tone, Indonesian rules
 ├── fonts/                    ← bundled fonts (SIL OFL) + fonts.css
 ├── assets/
 │   ├── photo-layouts.jpg     ← the four photo layouts in four templates
