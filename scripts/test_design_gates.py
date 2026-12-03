@@ -16,6 +16,7 @@ ROOT = Path(__file__).resolve().parent.parent
 FIXTURE = ROOT / "tests/fixtures/bad-carousel"
 EXPECT_RENDER = ["[contrast]", "[safe-zone]", "[collision]", "[hierarchy]", "[copy]",
                  "[photo]", "[color]", "[fonts]", "em dash", "banned phrase", "busy photo",
+                 'banned phrase "yuk"', 'banned phrase "simak"', "bukan hanya X, tetapi juga Y",
                  "large use needs"]
 EXPECT_STATIC = ["share pattern", "not logged in provenance.log"]
 

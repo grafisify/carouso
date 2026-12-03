@@ -20,7 +20,7 @@ Files per template: `tokens.css` (the skin), `template.json` (name, fonts, size,
 1. **Resolve the template.** Read `templates/NN-slug/template.json`. If the person gave no number and no custom system exists, list every template (number, name, vibe) from the `template.json` files and ask which one. An unknown number gets the same list.
 2. **Collect the brief.** Ask once, in one message, for whatever is missing: topic and angle (required), brand name and handle (the template placeholders are used when they decline), slide count (default is the sequence length, allowed 5 to 10), images with a placement map (optional, see step 6). The carousel language follows the language of the brief. Translate every fixed string in the markup too: "Myth", "Fact", "Save this", and the `NN / TT` footer stay, the words change.
 3. **Plan from the sequence.** Start from the template `sequence`. Keep the cover first, the takeaway last, and the mode of each slide as listed. For a different slide count, drop or repeat middle slides in sequence order, keeping modes alternating and no two adjacent slides on the same pattern. Swap a middle pattern when the content fits another one better (numbers to `stat-band` or `big-number`, steps to `process-steps`, one line to `quote`), keeping that slide's mode. Use `cover-split` only when a verified cover image is supplied. A placed image goes on the slide as a `.photo` slot (see below), or on an `image-hero` slide when the photo is the point. Write the plan as a list (slide number, pattern, mode, one-line content) before building.
-4. **Write the copy** under the copy standards below. Replace every sample line. Nothing from the sample topic may remain.
+4. **Write the copy** under the copy standards below and the sentence formulas in `design-system/COPY.md` (hook patterns, one formula per slide role, CTA, tone, and the Indonesian rules). Replace every sample line. Nothing from the sample topic may remain.
 5. **Build the HTML.** Create `carousels/<slug>/index.html` by copying the chosen template's `sample.html`. Change only the `tokens.css` link to `../../templates/NN-slug/tokens.css`. The `fonts.css` and `system.css` links already resolve from that depth. Keep or remove `<section>` blocks per the plan, copy pattern blocks from `design-system/patterns.html` (or another template's `sample.html` for the newer patterns; the name-to-class table is in `design-system/PATTERNS.md`) for added slides, apply the `mode-dark` class per the plan, fill in brand, handle, and the `NN / TT` counters.
 6. **Images** pass the hard gate in Phase 2 step 4 below. Put local copies in `carousels/<slug>/images/` and log provenance in `carousels/<slug>/provenance.log`.
 7. **Render** with the template's size and fonts from `template.json`:
@@ -79,7 +79,7 @@ Read the system's `last-used.json` and the pattern catalog in `design-system/PAT
 Write the plan as a simple list (slide number, pattern name, mode, one-line content) before building anything.
 
 ### 3. Write the copy
-One idea per slide. Headlines stay under 8 words. Body stays under 25 words per slide. Follow the copy standards below.
+One idea per slide. Headlines stay under 8 words. Body stays under 25 words per slide. Follow the copy standards below and build each slide's sentences from `design-system/COPY.md`: write the arc as one line per slide first, then fill each pattern's fields with its formula.
 
 ### 4. Ingest and verify images (hard gate)
 1. Download or copy every image into the local `images/` folder. Never hotlink during render.
@@ -106,7 +106,7 @@ It also runs the design gates (`scripts/design_gates.py`), which check the rules
 - **safe-zone**: content text stays inside its `.inner` box, chrome no closer than 34px to the edge.
 - **collision**: text of two blocks overlapping, or an absolute decor, photo, badge or sticker painted on top of text.
 - **hierarchy**: the headline (first `h1`/`h2`) is the largest text; short figures like "01", "72%" or "2h" are exempt.
-- **copy**: headline under 8 words, body under 25 words per slide (a template may raise this with `body_max_words`; pass it as `--body-max-words`), no em dash, no banned AI phrases or "not just X, but Y".
+- **copy**: headline under 8 words, body under 25 words per slide (a template may raise this with `body_max_words`; pass it as `--body-max-words`), no em dash, no banned AI phrases or "not just X, but Y", and no banned Indonesian clichés or "bukan hanya X, tetapi juga Y".
 - **photo**: a photo shown 540px or larger has a shortest side of 900px or more, and text over a photo sits on a calm scrim.
 - **color**: 60/30/10 balance; a mild miss prints a warning, a slide with no dominant color fails.
 - **fonts**: at most two font families carry text.
@@ -139,6 +139,7 @@ Apply this reasoning at every step. It is what keeps the output from reading as 
 - Hooks use one of three patterns: a curiosity gap, a specific number, or direct address.
 - The subhead makes a promise, not a summary. It says what the reader gets from swiping.
 - No decorative emojis in headings. No title case headlines.
+- Indonesian copy: one form of address per brand (kamu, Anda or kalian), EYD spelling, English only for terms the audience already uses, and none of the local clichés ("yuk", "simak", "wajib tahu", "rahasia sukses", "di era digital", "bukan hanya X, tetapi juga Y"). The full list and rewrites are in `design-system/COPY.md`.
 
 ### Layout fundamentals
 - Hierarchy: the headline is the largest, boldest element. One accent-colored word or phrase per headline, nothing more.
