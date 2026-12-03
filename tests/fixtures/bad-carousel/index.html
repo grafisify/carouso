@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<!-- Test fixture for scripts/test_design_gates.py. Every slide breaks design
+     rules on purpose; the render must fail on each design gate.
+     images/checker.png is a generated 640x400 checkerboard test pattern. -->
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Design gate fixture</title>
+<link rel="stylesheet" href="../../../fonts/fonts.css">
+<link rel="stylesheet" href="../../../design-system/system.css">
+<link rel="stylesheet" href="../../../templates/01-morning-cup/tokens.css">
+<style>
+.faint{color:#d9cbb5}
+.badge{position:absolute;left:300px;top:600px;width:260px;height:300px;background:#c0392b;z-index:5}
+.edge{position:absolute;left:12px;top:700px;font-size:28px;z-index:3}
+.p-statement p.huge{font-size:160px;font-weight:800}
+.mono{font-family:"Courier New",monospace}
+.stripes{background:linear-gradient(90deg,#e63946 0 25%,#457b9d 25% 50%,#2a9d8f 50% 75%,#f4a261 75%)}
+.on-photo{position:absolute;left:120px;top:250px;z-index:3;color:#fff;font-size:40px;font-weight:700}
+</style>
+</head>
+<body>
+
+<section class="slide p-statement" data-pattern="kicker-statement">
+  <div class="inner">
+    <div class="topbar"><span class="b">Fixture</span><span>01 / 05</span></div>
+    <div class="content">
+      <div class="kicker">Copy rules</div>
+      <h2>This headline is far too long to read on a phone</h2>
+      <p class="faint">We delve into the details — and unlock tips that will elevate every single post you write for the rest of this very long year.</p>
+    </div>
+  </div>
+  <div class="footer"><span>@fixture</span><span>Save this</span></div>
+</section>
+
+<section class="slide p-statement mode-dark" data-pattern="kicker-statement">
+  <div class="inner">
+    <div class="topbar"><span class="b">Fixture</span><span>02 / 05</span></div>
+    <div class="content">
+      <div class="kicker">Collision</div>
+      <h2>Badge on top of the words</h2>
+    </div>
+  </div>
+  <div class="badge"></div>
+  <div class="edge">Too close to the edge</div>
+  <div class="footer"><span>@fixture</span><span>Save this</span></div>
+</section>
+
+<section class="slide p-statement" data-pattern="kicker-statement">
+  <div class="inner">
+    <div class="topbar"><span class="b">Fixture</span><span>03 / 05</span></div>
+    <div class="content">
+      <div class="kicker">Hierarchy</div>
+      <h2>Small headline</h2>
+      <p class="huge mono">Bigger</p>
+    </div>
+  </div>
+  <div class="footer"><span>@fixture</span><span>Save this</span></div>
+</section>
+
+<section class="slide p-statement mode-dark photo-top" data-pattern="kicker-statement" style="--bleed-h:700px">
+  <figure class="photo-bleed"><img src="images/checker.png" alt="test pattern"></figure>
+  <div class="on-photo">Text on a busy photo</div>
+  <div class="inner">
+    <div class="topbar"><span class="b">Fixture</span><span>04 / 05</span></div>
+    <div class="content">
+      <h2>Low-res photo</h2>
+    </div>
+  </div>
+  <div class="footer"><span>@fixture</span><span>Save this</span></div>
+</section>
+
+<section class="slide p-statement stripes" data-pattern="kicker-statement">
+  <div class="inner">
+    <div class="topbar"><span class="b">Fixture</span><span>05 / 05</span></div>
+    <div class="content">
+      <h2>Four equal colors</h2>
+    </div>
+  </div>
+  <div class="footer"><span>@fixture</span><span>Save this</span></div>
+</section>
+
+</body>
+</html>

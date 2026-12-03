@@ -46,7 +46,7 @@
 .slide::after{content:"";position:absolute;left:0;right:0;bottom:0;height:112px;z-index:1;
   background:linear-gradient(var(--ground) 0 24px,var(--ground2) 24px 36px,#0d0b22 36px)}
 .inner{inset:64px 72px 170px}
-.footer{left:72px;right:72px;bottom:24px;font-family:var(--font-display);font-size:20px;letter-spacing:0;color:#ffffff;z-index:3}
+.footer{left:72px;right:72px;bottom:34px;font-family:var(--font-display);font-size:20px;letter-spacing:0;color:#ffffff;z-index:3}
 
 /* HUD */
 .topbar{height:64px;border:0;font-family:var(--font-display);font-size:20px;font-weight:400;letter-spacing:0;color:var(--text)}

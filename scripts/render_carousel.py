@@ -11,6 +11,9 @@ Quality gates (exit 1 on failure):
   6. every <img> on a slide must load (no broken or missing files)
   7. no text may be cut off by the slide edge (except inside .peek or [data-bleed],
      which bleed off the edge on purpose)
+  8-14. design gates from SKILL.md (see scripts/design_gates.py): contrast 4.5:1,
+     safe zones, collisions, headline hierarchy, copy rules, photo resolution and
+     scrims, 60/30/10 color balance, and at most two font families
 
 Example:
   python3 scripts/render_carousel.py --html topic.html --out out/ \
@@ -23,6 +26,9 @@ import sys
 from pathlib import Path
 
 from playwright.async_api import async_playwright
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import design_gates  # noqa: E402
 
 
 async def main() -> int:
@@ -38,6 +44,8 @@ async def main() -> int:
     ap.add_argument("--check-fonts", default="",
                     help="comma-separated font families that must be loaded, "
                          'e.g. "Baloo 2,Quicksand". Missing = exit 1.')
+    ap.add_argument("--body-max-words", type=int, default=design_gates.BODY_MAX_WORDS,
+                    help="body copy word limit per slide (template.json body_max_words)")
     args = ap.parse_args()
 
     html = Path(args.html).resolve()
@@ -141,6 +149,7 @@ async def main() -> int:
             return 1
 
         bad_overflow, bad_size, bad_edge = [], [], []
+        design_fail, design_warn, all_texts = [], [], []
         for i in range(n):
             await page.evaluate(
                 f"""document.querySelectorAll('.slide').forEach((c,idx)=>{{
@@ -158,6 +167,16 @@ async def main() -> int:
                 type="jpeg",
                 quality=args.quality,
             )
+
+            # Design gates (contrast, safe zone, collision, hierarchy, copy, photo, color).
+            shot = await el.screenshot(type="png")
+            facts = await design_gates.collect(page, i, el)
+            all_texts += facts["texts"]
+            for gate, msg in design_gates.check_slide(facts, shot, args.body_max_words):
+                if gate.startswith("warn:"):
+                    design_warn.append(f"slide {i + 1} [{gate[5:]}] {msg}")
+                else:
+                    design_fail.append(f"slide {i + 1} [{gate}] {msg}")
 
             # Overflow gate: overflowing content means clipped text or collisions.
             # Falls back to .inner or the slide itself, so freely composed
@@ -210,6 +229,14 @@ async def main() -> int:
         failed = True
     if bad_edge:
         print(f"GATE FAILED (edge): text cut off by the slide edge: {bad_edge}", flush=True)
+        failed = True
+    for line in design_warn:
+        print("warning (design): " + line, flush=True)
+    design_fail += [f"carousel [{g}] {m}" for g, m in design_gates.check_fonts(all_texts)]
+    if design_fail:
+        print(f"GATE FAILED (design): {len(design_fail)} problem(s), rules in SKILL.md:", flush=True)
+        for line in design_fail:
+            print("  " + line, flush=True)
         failed = True
     if failed:
         return 1

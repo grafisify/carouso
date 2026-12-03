@@ -69,7 +69,7 @@ p{font-size:28px;letter-spacing:-.4px;line-height:1.5}
 .p-cover-bt .desc{font-size:31px;line-height:1.45;margin-top:28px}
 .p-cover-bt .ring,.p-cover-bt .cover-line{display:none}
 .p-cover-bt::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:url("decor/smiley.svg") 780px 1080px/210px auto no-repeat,url("decor/cube.svg") 76px 1110px/150px auto no-repeat}
-.p-note .note-tab{font-size:52px}
+.p-note .note-tab{font-size:52px;padding-left:42px}
 .p-note .object.s1{right:72px;bottom:140px;top:auto;width:140px;height:148px;background-image:url("decor/halo.svg");transform:rotate(8deg)}
 .p-note .object.s2{right:72px;bottom:140px;width:165px;height:165px;background-image:url("decor/smiley.svg")}
 .p-note .content{max-width:900px}

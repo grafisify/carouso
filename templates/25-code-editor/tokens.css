@@ -51,7 +51,7 @@
 .topbar span{display:flex;align-items:center}
 .topbar .b{padding:0 34px;background:var(--bg);border-top:4px solid var(--fn);color:var(--text)}
 .content{padding:0 82px}
-.footer{left:0;right:0;bottom:0;height:76px;padding:0 44px;align-items:center;background:var(--bar);color:var(--bar-ink);
+.footer{left:0;right:0;bottom:0;height:96px;padding:0 44px;align-items:center;background:var(--bar);color:var(--bar-ink);
   font-family:var(--font-display);font-size:21px;font-weight:700;letter-spacing:0;text-transform:none;z-index:3}
 
 /* type */

@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """
-check_templates.py: static consistency check for every template in templates/.
+check_templates.py: static consistency check for every template in templates/
+and every carousel built in carousels/.
 
 For each templates/NN-slug/ it verifies:
   - template.json has the required keys and its number and id match the folder
@@ -11,8 +12,17 @@ For each templates/NN-slug/ it verifies:
   - modes alternate when modes_alternate is true
   - (warning only) no two adjacent slides share a pattern
 
+For each carousels/<slug>/index.html it verifies:
+  - the tokens.css link points at an existing template (or a custom system)
+  - 5 to 10 slides, every slide has a known pattern (data-pattern + p-* class)
+  - no two adjacent slides share a pattern or a mode (hard variety rules)
+  - every <img> is a local file that exists (no hotlinking), and each one is
+    logged in provenance.log
+  - once rendered, exactly one slide_NN.jpg per slide
+
 Exit 1 on any problem. Pass --render-cmd to print the matching render commands
-(one per line) for CI.
+(one per line) for CI, carousels included, so they go through the same
+render and design gates as the templates.
 """
 import argparse
 import json
@@ -66,6 +76,8 @@ def check(tdir: Path, fonts_declared: set) -> list:
     for f in t["fonts"]:
         if f not in fonts_declared:
             errs.append(f"font {f!r} not declared in fonts/fonts.css")
+    if "body_max_words" in t and not (isinstance(t["body_max_words"], int) and 24 < t["body_max_words"] <= 80):
+        errs.append("body_max_words must be a whole number from 25 to 80")
     if not (ROOT / t["preview"]).exists():
         errs.append(f"preview {t['preview']} not found")
 
@@ -106,6 +118,92 @@ def warnings(tdir: Path) -> list:
             for i in range(1, len(pats)) if pats[i] == pats[i - 1]]
 
 
+LINK_HREF = re.compile(r'<link\b[^>]*\bhref="([^"]+)"', re.I)
+IMG_SRC = re.compile(r'<img\b[^>]*\bsrc="([^"]+)"', re.I)
+FONT_VAR = re.compile(r'--font-(?:display|body):\s*"([^"]+)"')
+
+
+def carousel_source(cdir: Path):
+    """Return (template dict or None, fonts list) for a carousel."""
+    html = (cdir / "index.html").read_text()
+    t, fonts = None, []
+    for href in LINK_HREF.findall(html):
+        if href.startswith(("http:", "https:", "//")):
+            continue
+        css = (cdir / href).resolve()
+        m = re.search(r"templates/([^/]+)/tokens\.css$", css.as_posix())
+        if m and (ROOT / "templates" / m.group(1) / "template.json").exists():
+            t = json.loads((ROOT / "templates" / m.group(1) / "template.json").read_text())
+        if css.exists() and css.suffix == ".css":
+            for f in FONT_VAR.findall(css.read_text()):
+                if f not in fonts:
+                    fonts.append(f)
+    if t:
+        fonts = t["fonts"]
+    return t, fonts
+
+
+def check_carousel(cdir: Path) -> list:
+    errs = []
+    page = cdir / "index.html"
+    if not page.exists():
+        return ["index.html missing"]
+    html = page.read_text()
+    for href in LINK_HREF.findall(html):
+        if href.endswith(".css") and not href.startswith(("http:", "https:", "//")) and not (cdir / href).exists():
+            errs.append(f"stylesheet {href} not found")
+    t, fonts = carousel_source(cdir)
+    if not re.search(r'href="[^"]*(templates/[^"/]+|design-systems/[^"/]+)/(tokens|system)\.css"', html):
+        errs.append("no template tokens.css or design-systems system.css linked")
+    if not fonts:
+        errs.append("no fonts found in the linked tokens (render needs --check-fonts)")
+
+    sections = slide_sections(html)
+    if not 5 <= len(sections) <= 10:
+        errs.append(f"{len(sections)} slides (allowed 5 to 10)")
+    pats, modes = [], []
+    for n, (classes, tag) in enumerate(sections, 1):
+        dp = DATA_PATTERN.search(tag)
+        pat = dp.group(1) if dp else None
+        if pat not in PATTERN_CLASS:
+            errs.append(f"slide {n}: unknown or missing data-pattern {pat!r}")
+        elif PATTERN_CLASS[pat] not in classes:
+            errs.append(f"slide {n}: class {PATTERN_CLASS[pat]!r} missing for {pat!r}")
+        pats.append(pat)
+        modes.append("dark" if "mode-dark" in classes else "light")
+    for i in range(1, len(sections)):
+        if pats[i] and pats[i] == pats[i - 1]:
+            errs.append(f"slides {i} and {i + 1} share pattern {pats[i]!r}")
+        if modes[i] == modes[i - 1]:
+            errs.append(f"slides {i} and {i + 1} share mode {modes[i]!r}")
+
+    body = re.sub(r"<!--.*?-->", "", html, flags=re.S)
+    srcs = sorted(set(IMG_SRC.findall(body)))
+    prov = cdir / "provenance.log"
+    logged = prov.read_text() if prov.exists() else ""
+    for src in srcs:
+        if src.startswith(("http:", "https:", "//")):
+            errs.append(f"image {src} is hotlinked; copy it into images/")
+            continue
+        if src.startswith("data:"):
+            continue
+        if not (cdir / src).exists():
+            errs.append(f"image {src} not found")
+        local = (cdir / src).resolve()
+        if cdir.resolve() in local.parents and Path(src).name not in logged:
+            errs.append(f"image {src} not logged in provenance.log")
+
+    jpgs = sorted(cdir.glob("slide_*.jpg"))
+    if jpgs and len(jpgs) != len(sections):
+        errs.append(f"{len(jpgs)} slide_NN.jpg files for {len(sections)} slides; re-render")
+    return errs
+
+
+def carousel_dirs() -> list:
+    base = ROOT / "carousels"
+    return sorted(p for p in base.iterdir() if p.is_dir()) if base.is_dir() else []
+
+
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--render-cmd", action="store_true",
@@ -120,7 +218,18 @@ def main() -> int:
             t = json.loads((d / "template.json").read_text())
             print(f'python3 scripts/render_carousel.py --html templates/{d.name}/sample.html '
                   f'--out out/{d.name} --width {t["size"]["width"]} --height {t["size"]["height"]} '
-                  f'--slides {len(t["sequence"])} --check-fonts "{",".join(t["fonts"])}"')
+                  f'--slides {len(t["sequence"])} --check-fonts "{",".join(t["fonts"])}"'
+                  + (f' --body-max-words {t["body_max_words"]}' if "body_max_words" in t else ""))
+        for c in carousel_dirs():
+            if not (c / "index.html").exists():
+                continue
+            t, fonts = carousel_source(c)
+            size = t["size"] if t else {"width": 1080, "height": 1440}
+            n = len(slide_sections((c / "index.html").read_text()))
+            print(f'python3 scripts/render_carousel.py --html carousels/{c.name}/index.html '
+                  f'--out out/carousels/{c.name} --width {size["width"]} --height {size["height"]} '
+                  f'--slides {n} --check-fonts "{",".join(fonts)}"'
+                  + (f' --body-max-words {t["body_max_words"]}' if t and "body_max_words" in t else ""))
         return 0
 
     failed = False
@@ -132,6 +241,12 @@ def main() -> int:
         if not errs:
             for w in warnings(d):
                 print(f"  warning: {w}")
+        failed |= bool(errs)
+    for c in carousel_dirs():
+        errs = check_carousel(c)
+        print(f"carousels/{c.name}: {'OK' if not errs else 'FAILED'}")
+        for e in errs:
+            print(f"  {e}")
         failed |= bool(errs)
     return 1 if failed else 0
 
