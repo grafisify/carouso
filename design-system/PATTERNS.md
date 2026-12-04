@@ -113,6 +113,30 @@ at the end of a slide's `.content` to add a picture under the copy.
   and `.content` starts 64px below the photo. Use about 440px on dense slides. Optional `<figcaption>`.
 - Slides that are the photo itself use `image-hero` or `cover-split` instead.
 
+## One-photo slide layouts
+
+Same markup as `photo-top`: one `<figure class="photo-bleed"><img src="images/x.jpg" alt=""></figure>` as the
+first child of the `<section>`, and one layout class next to the pattern class. The pattern inside stays as it is.
+Give each photo slide in a carousel a different layout so the photos do not repeat the same shape.
+
+| Class | Layout | Knobs | Best patterns |
+|---|---|---|---|
+| `photo-top` | Photo on top, copy below, topbar on the photo | `--bleed-h` (600px, 440px on dense slides) | any body pattern |
+| `photo-bottom` | Copy on top, photo at the foot with rounded top corners, footer on the photo | `--bleed-h` (620px; 480px on denser slides) | `kicker-statement`, `quote`, `concept-number` |
+| `photo-left` | Photo fills the left column top to bottom, copy in the right column | `--split` (46%) | `kicker-statement`, `quote`, short `concept-number` |
+| `photo-right` | Mirror of `photo-left` | `--split` (46%) | same as `photo-left` |
+| `photo-full` | Photo fills the slide, copy at the foot on a dark scrim, all text white | none | `kicker-statement`, `quote`, `big-number` |
+| `photo-card` | Photo fills the slide, copy in a solid rounded card (slide background) at the foot | none | `kicker-statement`, `concept-number`, `quote` |
+
+Rules:
+- `--focus` sets the crop on every layout. Pick a photo with a calm top edge for `photo-top`, `photo-full` and `photo-card` (the topbar sits on it) and a calm bottom edge for `photo-bottom`, `photo-full` and `photo-card` (the footer sits on it).
+- `photo-left` and `photo-right` leave a column of about 445px for the copy, so the headline and body shrink a step. Keep the headline to two or three short lines and the body to one or two sentences. Skip wide patterns there (`process-steps`, `myth-fact`, `two-cards`, `stat-band`).
+- Use `photo-full` on a `mode-dark` slide so the accent is the template's dark-mode accent, which reads on the scrim.
+- A portrait photo (taller than wide) suits `photo-left`, `photo-right`, `photo-full` and `photo-card`. A landscape photo suits `photo-top`, `photo-bottom` and the framed `photo`.
+- Each layout takes an optional `<figcaption>` inside the figure, on its own scrim.
+- `examples/photo-layouts/` shows every layout in templates 01 to 06 and goes through the design gates in CI.
+- Checked through the design gates with standard markup on templates 01 to 07, 09 to 11, 16, 24, 28, 31 to 34 and 36. The other themed skins (08, 12 to 15, 17 to 23, 25 to 27, 29, 30, 35) restyle text color, borders or the `.inner` box, so a photo layout there can fail contrast or overflow. Use the framed `photo` slot on those, or render and fix before shipping.
+
 ## Composition rules
 
 - A carousel opens with one cover pattern and closes with one closer pattern.
